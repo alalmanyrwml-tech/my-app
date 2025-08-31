@@ -1,0 +1,29 @@
+name: Build APK with Buildozer
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-20.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pip openjdk-17-jdk unzip zip libncurses5
+          sudo apt-get install -y build-essential git
+          pip install --upgrade pip
+          pip install cython buildozer
+
+      - name: Build APK
+        run: |
+          buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v3
+        with:
+          name: Mqyas-AlKahraba
+          path: bin/*.apk
