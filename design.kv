@@ -1,0 +1,59 @@
+<SplashScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 20
+        padding: 50
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.95, 0.95, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Image:
+            source: "logo.png"   # ضع هنا اسم ملف الشعار
+            size_hint: (1, 0.7)
+            allow_stretch: True
+            keep_ratio: True
+
+        Label:
+            text: "⚡ تطبيق الكهرباء"
+            font_size: "28sp"
+
+        Label:
+            text: "جارٍ التحميل..."
+            font_size: "20sp"
+
+<MainScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 15
+        padding: 30
+
+        Label:
+            text: "📊 حساب استهلاك الكهرباء"
+            font_size: "24sp"
+
+        TextInput:
+            id: prev_input
+            hint_text: "القراءة السابقة"
+            input_filter: "float"
+            multiline: False
+
+        TextInput:
+            id: curr_input
+            hint_text: "القراءة الحالية"
+            input_filter: "float"
+            multiline: False
+
+        Button:
+            text: "احسب"
+            font_size: "20sp"
+            size_hint_y: None
+            height: "50dp"
+            on_release: root.calculate()
+
+        Label:
+            id: result_label
+            text: "النتيجة ستظهر هنا"
+            font_size: "18sp"
